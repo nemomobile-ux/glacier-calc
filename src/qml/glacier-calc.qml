@@ -55,7 +55,6 @@ ApplicationWindow {
     property string displayText: "0"
     property string displayPrevious: ""
 
-    contentOrientation: Screen.orientation
 //    allowedOrientations:  Qt.PortraitOrientation | Qt.LandscapeOrientation | Qt.InvertedLandscapeOrientation | Qt.InvertedPortraitOrientation
 
     function doOp(operation) {
