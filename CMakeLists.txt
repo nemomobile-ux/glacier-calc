@@ -18,6 +18,12 @@ find_package(Qt6 COMPONENTS Core Gui Quick LinguistTools REQUIRED)
 find_package(Glacier 0.8 COMPONENTS App REQUIRED)
 add_subdirectory(src)
 
+option(BUILD_TESTS "Build the tests" OFF)
+if(BUILD_TESTS)
+	enable_testing()
+	add_subdirectory(tests)
+endif()
+
 install(FILES glacier-calc.desktop
 	DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/applications/)
 install(FILES icon-app-calculator.png
