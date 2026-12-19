@@ -45,6 +45,7 @@ import Nemo
 
 MouseArea {
     id: button
+    objectName: "calcButton" + operation
 
     property alias operation: buttonText.text
     property alias color: buttonText.color

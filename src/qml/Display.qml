@@ -103,6 +103,7 @@ Item {
         }
 
         MouseArea {
+            objectName: "backspaceButton"
             anchors.fill: parent
             onClicked: {
                 doOp(CalcEngine.leftArrow)

@@ -1,0 +1,139 @@
+# glacier-calc: every key of the keypad, the backspace arrow, the keyboard shortcuts and the history,
+# in portrait (720x1440) and landscape (1280x800). The keys have the objectName "calcButton" + their text.
+js __window.width = 720
+js __window.height = 1440
+waitfor calcwindow.displayText === "0" 20000
+wait 1000
+shot 01-portrait-start
+
+# Digits: all ten keys, then the backspace arrow removes the last one
+click calcButton1
+click calcButton2
+click calcButton3
+click calcButton4
+click calcButton5
+click calcButton6
+click calcButton7
+click calcButton8
+click calcButton9
+click calcButton0
+expect calcwindow.displayText === "1234567890"
+click backspaceButton
+expect calcwindow.displayText === "123456789"
+shot 02-portrait-digits
+
+# At most 14 digits
+click calcButton1
+click calcButton2
+click calcButton3
+click calcButton4
+click calcButton5
+click calcButton6
+expect calcwindow.displayText === "12345678912345"
+
+# C clears; backspace of the last digit gives 0
+click calcButtonC
+expect calcwindow.displayText === "0"
+click calcButton5
+click backspaceButton
+expect calcwindow.displayText === "0"
+
+# Decimal point: only one per number
+click calcButton1
+click calcButton.
+click calcButton5
+click calcButton.
+expect calcwindow.displayText === "1.5"
+
+# Plus/minus changes the sign there and back
+click calcButton±
+expect calcwindow.displayText === "-1.5"
+click calcButton±
+expect calcwindow.displayText === "1.5"
+
+# 1.5 + 2 = 3.5; the operator key stays toggled while the second number is missing
+click calcButton+
+expect calcwindow.displayOperation === "+"
+shot 03-portrait-plus-toggled
+click calcButton2
+click calcButton=
+expect calcwindow.displayText === "3.5"
+expect calcwindow.displayOperation === ""
+
+# A digit after = starts a new number: 9 - 4 = 5
+click calcButton9
+click calcButton-
+click calcButton4
+click calcButton=
+expect calcwindow.displayText === "5"
+
+# 7 × 8 = 56
+click calcButton7
+click calcButton×
+expect calcwindow.displayOperation === "×"
+click calcButton8
+expect calcwindow.displayText === "8"
+shot 04-portrait-seven-times-eight
+click calcButton=
+expect calcwindow.displayText === "56"
+shot 05-portrait-result
+
+# 1 ÷ 4 = 0.25
+click calcButton1
+click calcButton÷
+click calcButton4
+click calcButton=
+expect calcwindow.displayText === "0.25"
+
+# A chain: 2 + 3 + shows 5, then 4 = gives 9
+click calcButton2
+click calcButton+
+click calcButton3
+click calcButton+
+expect calcwindow.displayPrevious === "5"
+click calcButton4
+click calcButton=
+expect calcwindow.displayText === "9"
+
+# Plus/minus on 0 starts a negative number: -6 × 2 = -12
+click calcButtonC
+click calcButton±
+expect calcwindow.displayText === "-"
+click calcButton6
+click calcButton×
+click calcButton2
+click calcButton=
+expect calcwindow.displayText === "-12"
+click calcButtonC
+
+# Keyboard shortcuts of a hardware keyboard: digits, operators, Return, Backspace and Escape
+type 12/4
+key Return
+expect calcwindow.displayText === "3"
+type 25
+key Backspace
+expect calcwindow.displayText === "2"
+key Escape
+expect calcwindow.displayText === "0"
+
+# Landscape: the keypad moves to the right half, the history of the calculations shows on the left
+js __window.width = 1280
+js __window.height = 800
+waitfor history.visible
+wait 500
+shot 06-landscape-start
+click calcButton7
+click calcButton×
+click calcButton8
+click calcButton=
+expect calcwindow.displayText === "56"
+expect history.historyText.indexOf("56") !== -1
+shot 07-landscape-history
+
+# Back to portrait: the history hides, the display shows the result again
+js __window.width = 720
+js __window.height = 1440
+waitfor !history.visible
+wait 500
+expect calcwindow.displayText === "56"
+shot 08-portrait-again
