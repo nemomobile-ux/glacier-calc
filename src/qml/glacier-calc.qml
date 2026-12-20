@@ -133,29 +133,29 @@ ApplicationWindow {
                 property real w: ((main.width - x) / columns) - ((spacing * (columns - 1)) / columns)
                 property real h: ((main.height - y) / rows) - ((spacing * (rows - 1)) / rows)
 
-                CalcButton { width: grid.w; height: grid.h; color: Theme.fillColor; operation: "C"; shortcut: "Esc"; }
-                CalcButton { width: grid.w; height: grid.h; operation: CalcEngine.division; shortcut: "/"; togglable: true }
-                CalcButton { width: grid.w; height: grid.h; operation: CalcEngine.multiplication; shortcut: "*"; togglable: true }
+                CalcButton { id: keyClear; width: grid.w; height: grid.h; color: Theme.fillColor; operation: "C"; shortcut: "Esc"; }
+                CalcButton { id: keyDivide; width: grid.w; height: grid.h; operation: CalcEngine.division; shortcut: "/"; togglable: true }
+                CalcButton { id: keyMultiply; width: grid.w; height: grid.h; operation: CalcEngine.multiplication; shortcut: "*"; togglable: true }
 
-                CalcButton { width: grid.w; height: grid.h; operation: CalcEngine.plusminus }
-                CalcButton { width: grid.w; height: grid.h; operation: "-"; shortcut: "-"; togglable: true }
-                CalcButton { width: grid.w; height: grid.h; operation: "+"; shortcut: "+"; togglable: true }
+                CalcButton { id: keyPlusMinus; width: grid.w; height: grid.h; operation: CalcEngine.plusminus }
+                CalcButton { id: keyMinus; width: grid.w; height: grid.h; operation: "-"; shortcut: "-"; togglable: true }
+                CalcButton { id: keyPlus; width: grid.w; height: grid.h; operation: "+"; shortcut: "+"; togglable: true }
 
-                CalcButton { width: grid.w; height: grid.h; operation: "7"; shortcut: "7"; }
-                CalcButton { width: grid.w; height: grid.h; operation: "8"; shortcut: "8"; }
-                CalcButton { width: grid.w; height: grid.h; operation: "9"; shortcut: "9"; }
+                CalcButton { id: key7; width: grid.w; height: grid.h; operation: "7"; shortcut: "7"; }
+                CalcButton { id: key8; width: grid.w; height: grid.h; operation: "8"; shortcut: "8"; }
+                CalcButton { id: key9; width: grid.w; height: grid.h; operation: "9"; shortcut: "9"; }
 
-                CalcButton { width: grid.w; height: grid.h; operation: "4"; shortcut: "4"; }
-                CalcButton { width: grid.w; height: grid.h; operation: "5"; shortcut: "5"; }
-                CalcButton { width: grid.w; height: grid.h; operation: "6"; shortcut: "6"; }
+                CalcButton { id: key4; width: grid.w; height: grid.h; operation: "4"; shortcut: "4"; }
+                CalcButton { id: key5; width: grid.w; height: grid.h; operation: "5"; shortcut: "5"; }
+                CalcButton { id: key6; width: grid.w; height: grid.h; operation: "6"; shortcut: "6"; }
 
-                CalcButton { width: grid.w; height: grid.h; operation: "1"; shortcut: "1"; }
-                CalcButton { width: grid.w; height: grid.h; operation: "2"; shortcut: "2"; }
-                CalcButton { width: grid.w; height: grid.h; operation: "3"; shortcut: "3"; }
+                CalcButton { id: key1; width: grid.w; height: grid.h; operation: "1"; shortcut: "1"; }
+                CalcButton { id: key2; width: grid.w; height: grid.h; operation: "2"; shortcut: "2"; }
+                CalcButton { id: key3; width: grid.w; height: grid.h; operation: "3"; shortcut: "3"; }
 
-                CalcButton { width: grid.w; height: grid.h; operation: "0"; shortcut: "0"; }
-                CalcButton { width: grid.w; height: grid.h; operation: "."; shortcut: "."; }
-                CalcButton { width: grid.w; height: grid.h; operation: "="; shortcut: "Return"; color: Theme.accentColor }
+                CalcButton { id: key0; width: grid.w; height: grid.h; operation: "0"; shortcut: "0"; }
+                CalcButton { id: keyPoint; width: grid.w; height: grid.h; operation: "."; shortcut: "."; }
+                CalcButton { id: keyEquals; width: grid.w; height: grid.h; operation: "="; shortcut: "Return"; color: Theme.accentColor }
             }
 
             states: [
