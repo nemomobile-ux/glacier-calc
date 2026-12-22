@@ -85,6 +85,24 @@ click key4
 click keyEquals
 expect calcwindow.displayText === "0.25"
 
+# 1 ÷ 0 shows an error instead of "inf"; the next digit starts a new number, backspace clears the error
+click keyClear
+click key1
+click keyDivide
+click key0
+click keyEquals
+wait 300
+shot 05-portrait-division-by-zero
+expect calcwindow.displayText === "Error"
+click key5
+expect calcwindow.displayText === "5"
+click key1
+click keyDivide
+click key0
+click keyEquals
+click leftArrowButton
+expect calcwindow.displayText === "0"
+
 # A chain: 2 + 3 + shows 5, then 4 = gives 9
 click key2
 click keyPlus
