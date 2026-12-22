@@ -7,6 +7,8 @@ var squareRoot = "\u221a"
 var plusminus = "\u00b1"
 
 var currentText = "0"
+// Shown instead of "inf" for 1 ÷ 0 and other results that are no number
+var errorText = qsTr("Error")
 var lastText = ""
 var floatPrecision = 13
 // currentOperation
@@ -26,6 +28,12 @@ function disabled(op) {
     }
 }
 
+function checkResult() {
+    if (currentText !== "" && currentText !== "-" && !isFinite(currentText)) {
+        currentText = errorText
+    }
+}
+
  function doOperation(op) {
      if (disabled(op)) {
          return
@@ -34,7 +42,7 @@ function disabled(op) {
     if (op.toString().length==1 && ((op >= "0" && op <= "9") || op==".") ) {
         if (currentText.toString().length >= 14)
             return; // No arbitrary length numbers
-        if (currentText == "0" || lastOp == '=')
+        if (currentText == "0" || currentText == errorText || lastOp == '=')
             currentText = op.toString()
         else
             currentText = currentText + op.toString()
@@ -69,6 +77,7 @@ function disabled(op) {
         currentText = parseFloat(currentText.toPrecision(floatPrecision))
     } else if (currentOperation == "=") {
     }
+    checkResult()
 
     if (op == "+" || op == "-" || op == multiplication || op == division) {
         calcwindow.displayOperation = op
@@ -103,7 +112,7 @@ function disabled(op) {
     } else if (op == "m-") {
         memory = currentText.valueOf()
     } else if (op == leftArrow) {
-        currentText = currentText.toString().slice(0, -1)
+        currentText = currentText == errorText ? "" : currentText.toString().slice(0, -1)
         if (currentText.length == 0) {
             currentText = "0"
         }
@@ -116,5 +125,6 @@ function disabled(op) {
         lastOp = ""
         currentText ="0"
     }
+    checkResult()
 }
 
