@@ -94,7 +94,7 @@ ApplicationWindow {
                 Rectangle {
                     height: 1
                     width: box.width
-                    color: "#444444"
+                    color: Theme.fillColor
                     anchors {
                         horizontalCenter: parent.horizontalCenter; verticalCenterOffset: -1
                     }
@@ -119,7 +119,7 @@ ApplicationWindow {
                 anchors.bottomMargin: 12
 
                 width: 1
-                color: "#444444"
+                color: Theme.fillColor
                 visible: history.visible
             }
 
