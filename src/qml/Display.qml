@@ -94,7 +94,7 @@ Item {
 
     Image {
         id: leftArrowButton
-        source: "image://theme/chevron-left"
+        source: "image://theme/chevron-left?" + Theme.textColor
 
         anchors {
             right: parent.right; rightMargin: 6

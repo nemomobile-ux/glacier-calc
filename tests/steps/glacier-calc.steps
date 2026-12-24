@@ -155,3 +155,13 @@ waitfor !history.visible
 wait 500
 expect calcwindow.displayText === "56"
 shot 08-portrait-again
+
+# Light orange theme: the history and the lines take the theme colors (the history text was always white)
+js __window.width = 1280
+js __window.height = 800
+waitfor history.visible
+js Theme.loadTheme("/usr/share/themes/glacier_orange.json")
+wait 500
+expect Qt.colorEqual(history.contentItem.children[0].color, Theme.textColor)
+shot 09-landscape-orange
+js Theme.loadTheme("/usr/share/themes/nemo.json")

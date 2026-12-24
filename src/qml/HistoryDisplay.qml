@@ -1,4 +1,5 @@
 import QtQuick
+import Nemo
 import "calculator.js" as CalcEngine
 
 Flickable {
@@ -20,14 +21,14 @@ Flickable {
         if (calcwindow.displayPrevious != "")
             re = calcwindow.displayPrevious + " "
         if (calcwindow.displayOperation != "") {
-            re += "<span style='color:#cd6600'>" + calcwindow.displayOperation + "</span> "
+            re += "<span style='color:" + Theme.accentColor + "'>" + calcwindow.displayOperation + "</span> "
             hasOperation = true
         }
 
         re += calcwindow.displayText
 
         if (currentText != "" && calcwindow.displayPrevious == "" && hadOperation) {
-            historyText += currentText + "<div align=right><span style='color:#cd6600'>=</span> " + calcwindow.displayText + "</div>"
+            historyText += currentText + "<div align=right><span style='color:" + Theme.accentColor + "'>=</span> " + calcwindow.displayText + "</div>"
             currentText = ""
         } else
             currentText = re
@@ -42,7 +43,7 @@ Flickable {
         height: scrollArea.height
         textFormat: TextEdit.RichText
 
-        color: "white"
+        color: Theme.textColor
         font.pixelSize: 40
         readOnly: true
 
