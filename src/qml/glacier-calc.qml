@@ -57,11 +57,12 @@ ApplicationWindow {
 
 //    allowedOrientations:  Qt.PortraitOrientation | Qt.LandscapeOrientation | Qt.InvertedLandscapeOrientation | Qt.InvertedPortraitOrientation
 
+    // The engine works with "."; the keys and the display use the decimal point of the locale
     function doOp(operation) {
-        CalcEngine.doOperation(operation)
+        CalcEngine.doOperation(operation === Qt.locale().decimalPoint ? "." : operation)
         displayOperation = CalcEngine.currentOperation
-        displayText = CalcEngine.currentText
-        displayPrevious = CalcEngine.lastText
+        displayText = CalcEngine.currentText.toString().replace(".", Qt.locale().decimalPoint)
+        displayPrevious = CalcEngine.lastText.toString().replace(".", Qt.locale().decimalPoint)
         history.updateText()
     }
 
@@ -154,7 +155,7 @@ ApplicationWindow {
                 CalcButton { id: key3; width: grid.w; height: grid.h; operation: "3"; shortcut: "3"; }
 
                 CalcButton { id: key0; width: grid.w; height: grid.h; operation: "0"; shortcut: "0"; }
-                CalcButton { id: keyPoint; width: grid.w; height: grid.h; operation: "."; shortcut: "."; }
+                CalcButton { id: keyPoint; width: grid.w; height: grid.h; operation: Qt.locale().decimalPoint; shortcut: "."; }
                 CalcButton { id: keyEquals; width: grid.w; height: grid.h; operation: "="; shortcut: "Return"; color: Theme.accentColor }
             }
 
