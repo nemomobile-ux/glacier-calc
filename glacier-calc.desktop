@@ -14,3 +14,7 @@ Name[uk]=Калькулятор
 Name[pl]=Kalkulator
 Name[ro]=Calculator
 Name[vi]=Máy tính
+
+[X-Sailjail]
+OrganizationName=org.nemomobile
+ApplicationName=glacier-calc
