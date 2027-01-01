@@ -1,0 +1,33 @@
+# glacier-calc in the Czech locale: the decimal key, the display and the history use the decimal comma
+js __window.width = 720
+js __window.height = 1440
+waitfor calcwindow.displayText === "0" 20000
+wait 1000
+expect keyPoint.operation === ","
+click key1
+click keyPoint
+click key5
+click keyPoint
+expect calcwindow.displayText === "1,5"
+click keyPlus
+click key1
+expect calcwindow.displayPrevious === "1,5"
+click keyEquals
+expect calcwindow.displayText === "2,5"
+shot cs-01-portrait-comma
+
+# A hardware keyboard: the "." key types the decimal comma too
+key Escape
+type 2.5*2
+key Return
+expect calcwindow.displayText === "5"
+type 1.5
+expect calcwindow.displayText === "1,5"
+
+# Landscape: the history shows the comma
+js __window.width = 1280
+js __window.height = 800
+waitfor history.visible
+wait 500
+expect history.historyText.indexOf("2,5") !== -1
+shot cs-02-landscape-history
