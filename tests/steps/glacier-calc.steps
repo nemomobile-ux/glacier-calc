@@ -31,6 +31,12 @@ click key5
 click key6
 expect calcwindow.displayText === "12345678912345"
 
+# A 15th digit is refused: the display shakes to say so
+click key7
+expect calcwindow.displayText === "12345678912345"
+expect limitShake.running
+waitfor !limitShake.running
+
 # C clears; backspace of the last digit gives 0
 click keyClear
 expect calcwindow.displayText === "0"
@@ -84,6 +90,16 @@ click keyDivide
 click key4
 click keyEquals
 expect calcwindow.displayText === "0.25"
+
+# A digit after a long result starts a new number: 1 ÷ 3 = 0.3333333333333, then 5
+click key1
+click keyDivide
+click key3
+click keyEquals
+expect calcwindow.displayText === "0.3333333333333"
+click key5
+expect calcwindow.displayText === "5"
+expect !limitShake.running
 
 # 1 ÷ 0 shows an error instead of "inf"; the next digit starts a new number, backspace clears the error
 click keyClear

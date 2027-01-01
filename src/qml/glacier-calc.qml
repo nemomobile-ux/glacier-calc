@@ -63,6 +63,22 @@ ApplicationWindow {
         displayText = CalcEngine.currentText
         displayPrevious = CalcEngine.lastText
         history.updateText()
+        if (CalcEngine.inputFull) {
+            limitShake.restart()
+        }
+    }
+
+    // Shakes the number when it cannot take another digit
+    Translate {
+        id: shakeShift
+    }
+
+    SequentialAnimation {
+        id: limitShake
+        NumberAnimation { target: shakeShift; property: "x"; to: 12; duration: 50 }
+        NumberAnimation { target: shakeShift; property: "x"; to: -12; duration: 100 }
+        NumberAnimation { target: shakeShift; property: "x"; to: 12; duration: 100 }
+        NumberAnimation { target: shakeShift; property: "x"; to: 0; duration: 50 }
     }
 
     initialPage: Page {
@@ -87,6 +103,7 @@ ApplicationWindow {
 
                 Display {
                     id: display
+                    transform: shakeShift
                     width: box.width-3
                     height: 150
                 }
@@ -103,6 +120,7 @@ ApplicationWindow {
 
             HistoryDisplay {
                 id: history
+                transform: shakeShift
                 anchors.right: grid.left
                 anchors.left: parent.left
                 anchors.top: parent.top

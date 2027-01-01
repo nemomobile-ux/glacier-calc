@@ -17,6 +17,8 @@ var memory = 0
 var lastOp = ""
 var timer = 0
 var currentOperation = ""
+// True when the last digit was refused: the number has the most characters it can take
+var inputFull = false
 
 function disabled(op) {
     if (op == "." && currentText.toString().indexOf(".") != -1) {
@@ -35,13 +37,16 @@ function checkResult() {
 }
 
  function doOperation(op) {
+     inputFull = false
      if (disabled(op)) {
          return
      }
 
     if (op.toString().length==1 && ((op >= "0" && op <= "9") || op==".") ) {
-        if (currentText.toString().length >= 14)
+        if (currentText.toString().length >= 14 && lastOp != '=') {
+            inputFull = true
             return; // No arbitrary length numbers
+        }
         if (currentText == "0" || currentText == errorText || lastOp == '=')
             currentText = op.toString()
         else
