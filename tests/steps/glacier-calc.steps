@@ -44,6 +44,34 @@ click key5
 click leftArrowButton
 expect calcwindow.displayText === "0"
 
+# A decimal point keeps the leading zero: 0 . 5 gives 0.5; so do "." alone, "-" then "." and "." after an operator
+click key0
+click keyPoint
+click key5
+expect calcwindow.displayText === "0.5"
+click keyClear
+click keyPoint
+expect calcwindow.displayText === "0."
+click keyClear
+click keyPlusMinus
+click keyPoint
+click key5
+expect calcwindow.displayText === "-0.5"
+click keyClear
+click key2
+click keyPlus
+click keyPoint
+click key5
+expect calcwindow.displayText === "0.5"
+click keyEquals
+expect calcwindow.displayText === "2.5"
+
+# A decimal point after a result with a decimal point starts a new number too
+click keyPoint
+click key5
+expect calcwindow.displayText === "0.5"
+click keyClear
+
 # Decimal point: only one per number
 click key1
 click keyPoint

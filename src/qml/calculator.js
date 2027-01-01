@@ -21,7 +21,8 @@ var currentOperation = ""
 var inputFull = false
 
 function disabled(op) {
-    if (op == "." && currentText.toString().indexOf(".") != -1) {
+    // After "=" the decimal point starts a new number, so the point of the result does not count
+    if (op == "." && lastOp != "=" && currentText.toString().indexOf(".") != -1) {
         return true
     } else if (op == squareRoot &&  currentText.toString().search(/-/) != -1) {
         return true
@@ -51,6 +52,9 @@ function checkResult() {
             currentText = op.toString()
         else
             currentText = currentText + op.toString()
+        // A decimal point without a digit before it gets a leading zero
+        if (currentText == "." || currentText == "-.")
+            currentText = currentText.replace(".", "0.")
         lastOp = op
         calcwindow.displayOperation = ""
         return
